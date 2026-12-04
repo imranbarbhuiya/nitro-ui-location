@@ -16,12 +16,13 @@ import {
   type LocationObject,
   type PermissionResponse,
   requestForegroundPermissionsAsync,
+  requestPermissionsAsync,
   reverseGeocodeAsync,
   type Unsubscribe,
   watchHeading,
   watchPosition
 } from 'nitro-ui-location'
-import { ScrollView, TapGestureRecognizer, Text, useColorScheme, useSafeAreaInsets, View } from 'nitro-ui-renderer'
+import { ScrollView, ScrollViewContent, TapGestureRecognizer, Text, useColorScheme, useSafeAreaInsets, View } from 'nitro-ui-renderer'
 
 const accuracies: ReadonlyArray<LocationAccuracy> = ['balanced', 'high', 'highest', 'best-for-navigation', 'lowest', 'low']
 
@@ -192,7 +193,9 @@ function LocationDemo() {
 
   return (
     <ScrollView layout={{ flex: 1 }}>
-      <View layout={{ paddingTop: insets.top + 12, paddingBottom: insets.bottom + 20, paddingHorizontal: 20, gap: 10 }}>
+      <ScrollViewContent
+        layout={{ paddingTop: insets.top + 12, paddingBottom: insets.bottom + 20, paddingHorizontal: 20, gap: 10 }}
+      >
         <Text fontSize={28} color={0x0a84ffff}>
           nitro-ui-location
         </Text>
@@ -205,7 +208,10 @@ function LocationDemo() {
         <Row>
           <Button label="Check" onPress={() => runPermission(getForegroundPermissionsAsync, describePermission)} />
           <Button label="Request" onPress={() => runPermission(requestForegroundPermissionsAsync, describePermission)} />
-          <Button label="Alias" onPress={() => runPermission(getPermissionsAsync, describePermission)} />
+        </Row>
+        <Row>
+          <Button label="Check (alias)" onPress={() => runPermission(getPermissionsAsync, describePermission)} />
+          <Button label="Request (alias)" onPress={() => runPermission(requestPermissionsAsync, describePermission)} />
         </Row>
 
         <Section title="LOCATION SERVICES" />
@@ -297,7 +303,7 @@ function LocationDemo() {
         <Row>
           <Button label="Clear" onPress={() => setFailure('')} />
         </Row>
-      </View>
+      </ScrollViewContent>
     </ScrollView>
   )
 }
