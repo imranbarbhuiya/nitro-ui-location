@@ -1,0 +1,6 @@
+{
+  "name": "LocationExample",
+  "modules": [
+    "Modules/*"
+  ]
+}
