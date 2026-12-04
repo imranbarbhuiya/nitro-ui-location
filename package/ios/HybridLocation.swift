@@ -9,12 +9,21 @@ internal import NitroModules
 final class HybridLocation: HybridLocationSpec {
   /// Reads authorization and the last fix; requests and watchers have their own.
   private let manager = CLLocationManager()
+  private let permission = LocationPermission()
   /// Kept alive until they finish or are removed.
   private var requests: [UUID: PositionRequest] = [:]
   private var watchers: [UUID: LocationWatcher] = [:]
 
   deinit {
     for watcher in watchers.values { watcher.stop() }
+  }
+
+  func getForegroundPermission() throws -> any Promise<NativePermissionResponse> {
+    .resolved(with: permission.current)
+  }
+
+  func requestForegroundPermission() throws -> any Promise<NativePermissionResponse> {
+    try permission.request()
   }
 
   func hasServicesEnabled() throws -> any Promise<Bool> {
@@ -114,13 +123,13 @@ final class HybridLocation: HybridLocationSpec {
     })
   }
 
-  /// Location needs "While Using" or "Always", which Permissions asks for.
+  /// Location needs "While Using" or "Always", which `requestForegroundPermission` asks for.
   private func ensureAuthorized() throws {
     switch manager.authorizationStatus {
     case .authorizedWhenInUse, .authorizedAlways:
       return
     case .notDetermined:
-      throw LocationFailure.permissionDenied.error("Location access hasn't been asked for. Request location-foreground first.")
+      throw LocationFailure.permissionDenied.error("Location access hasn't been asked for. Call requestForegroundPermissionsAsync first.")
     default:
       // iOS reports "denied" when location services are off for the whole device.
       if !CLLocationManager.locationServicesEnabled() {

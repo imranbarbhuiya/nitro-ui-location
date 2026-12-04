@@ -5,7 +5,7 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Location/private/JLocationCoords.hpp>
+#include <NitroLocation/private/JLocationCoords.hpp>
 #include <NitroModules/JNIConverter+Primitives.hpp>
 #include <NitroModules/JSIConverter+JNIPrimitives.hpp>
 #include <NitroModules/JNIConverter+Optional.hpp>
@@ -15,12 +15,12 @@
 
 namespace margelo::nitro {
 
-  jni::local_ref<margelo::nitro::app::location::JLocationCoords> JSIConverter<jni::local_ref<margelo::nitro::app::location::JLocationCoords>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  jni::local_ref<margelo::nitro::nitroui::location::JLocationCoords> JSIConverter<jni::local_ref<margelo::nitro::nitroui::location::JLocationCoords>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return margelo::nitro::app::location::JLocationCoords::create(JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "latitude"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "longitude"))), JSIConverter<jni::local_ref<JOptional<jni::JDouble>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "altitude"))), JSIConverter<jni::local_ref<JOptional<jni::JDouble>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "accuracy"))), JSIConverter<jni::local_ref<JOptional<jni::JDouble>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "altitudeAccuracy"))), JSIConverter<jni::local_ref<JOptional<jni::JDouble>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "heading"))), JSIConverter<jni::local_ref<JOptional<jni::JDouble>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "speed"))));
+    return margelo::nitro::nitroui::location::JLocationCoords::create(JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "latitude"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "longitude"))), JSIConverter<jni::local_ref<JOptional<jni::JDouble>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "altitude"))), JSIConverter<jni::local_ref<JOptional<jni::JDouble>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "accuracy"))), JSIConverter<jni::local_ref<JOptional<jni::JDouble>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "altitudeAccuracy"))), JSIConverter<jni::local_ref<JOptional<jni::JDouble>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "heading"))), JSIConverter<jni::local_ref<JOptional<jni::JDouble>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "speed"))));
   }
 
-  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::app::location::JLocationCoords>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::app::location::JLocationCoords> value) {
+  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::nitroui::location::JLocationCoords>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::nitroui::location::JLocationCoords> value) {
     jsi::Object object(runtime);
     object.setProperty(runtime, PropNameIDCache::get(runtime, "latitude"), JSIConverter<jdouble>::toJSI(runtime, value->getLatitude()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "longitude"), JSIConverter<jdouble>::toJSI(runtime, value->getLongitude()));
@@ -32,7 +32,7 @@ namespace margelo::nitro {
     return object;
   }
 
-  bool JSIConverter<jni::local_ref<margelo::nitro::app::location::JLocationCoords>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<jni::local_ref<margelo::nitro::nitroui::location::JLocationCoords>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;

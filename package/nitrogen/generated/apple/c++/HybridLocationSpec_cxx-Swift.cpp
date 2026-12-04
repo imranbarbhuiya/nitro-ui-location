@@ -5,24 +5,24 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Location/private/HybridLocationSpec_cxx-Swift.hpp>
-#include <Location/private/Location-Swift-Cxx-Umbrella.hpp>
-#include <Location/private/HybridLocationSpecSwift.hpp>
+#include <NitroLocation/private/HybridLocationSpec_cxx-Swift.hpp>
+#include <NitroLocation/private/NitroLocation-Swift-Cxx-Umbrella.hpp>
+#include <NitroLocation/private/HybridLocationSpecSwift.hpp>
 
 namespace margelo::nitro {
 
-  ::Location::HybridLocationSpec_cxx JSIConverter<::Location::HybridLocationSpec_cxx>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
-    auto hybridSpec = JSIConverter<std::shared_ptr<margelo::nitro::app::location::HybridLocationSpecSwift>>::fromJSI(runtime, value);
-    return ::Location::HybridLocationSpec_cxx::fromUnsafe(margelo::nitro::app::location::swift_bridge::get_std__shared_ptr_margelo__nitro__app__location__HybridLocationSpec_(hybridSpec));
+  ::NitroLocation::HybridLocationSpec_cxx JSIConverter<::NitroLocation::HybridLocationSpec_cxx>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+    auto hybridSpec = JSIConverter<std::shared_ptr<margelo::nitro::nitroui::location::HybridLocationSpecSwift>>::fromJSI(runtime, value);
+    return ::NitroLocation::HybridLocationSpec_cxx::fromUnsafe(margelo::nitro::nitroui::location::swift_bridge::get_std__shared_ptr_margelo__nitro__nitroui__location__HybridLocationSpec_(hybridSpec));
   }
 
-  jsi::Value JSIConverter<::Location::HybridLocationSpec_cxx>::toJSI(jsi::Runtime& runtime, const ::Location::HybridLocationSpec_cxx& value) {
-    auto hybridSpec = ::Location::HybridLocationSpec_cxx::getCxxPart(value);
-    return JSIConverter<std::shared_ptr<margelo::nitro::app::location::HybridLocationSpecSwift>>::toJSI(runtime, hybridSpec);
+  jsi::Value JSIConverter<::NitroLocation::HybridLocationSpec_cxx>::toJSI(jsi::Runtime& runtime, const ::NitroLocation::HybridLocationSpec_cxx& value) {
+    auto hybridSpec = ::NitroLocation::HybridLocationSpec_cxx::getCxxPart(value);
+    return JSIConverter<std::shared_ptr<margelo::nitro::nitroui::location::HybridLocationSpecSwift>>::toJSI(runtime, hybridSpec);
   }
 
-  bool JSIConverter<::Location::HybridLocationSpec_cxx>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
-    return JSIConverter<std::shared_ptr<margelo::nitro::app::location::HybridLocationSpecSwift>>::canConvert(runtime, value);
+  bool JSIConverter<::NitroLocation::HybridLocationSpec_cxx>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+    return JSIConverter<std::shared_ptr<margelo::nitro::nitroui::location::HybridLocationSpecSwift>>::canConvert(runtime, value);
   }
 
 } // namespace margelo::nitro

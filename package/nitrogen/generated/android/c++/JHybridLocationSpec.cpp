@@ -5,30 +5,31 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Location/private/JHybridLocationSpec.hpp>
-#include <NitroModules/JNIConverter+Primitives.hpp>
-#include <NitroModules/JSIConverter+JNIPrimitives.hpp>
+#include <NitroLocation/private/JHybridLocationSpec.hpp>
+#include <NitroLocation/private/JNativePermissionResponse.hpp>
 #include <NitroModules/JNIConverter+Promise.hpp>
 #include <NitroModules/JSIConverter+JTypedPromise.hpp>
-#include <Location/private/JLocationObject.hpp>
+#include <NitroModules/JNIConverter+Primitives.hpp>
+#include <NitroModules/JSIConverter+JNIPrimitives.hpp>
+#include <NitroLocation/private/JLocationObject.hpp>
 #include <NitroModules/JNIConverter+Optional.hpp>
 #include <NitroModules/JSIConverter+JOptional.hpp>
-#include <Location/private/JListenerSubscription.hpp>
-#include <Location/private/JGeocodedAddress.hpp>
+#include <NitroLocation/private/JListenerSubscription.hpp>
+#include <NitroLocation/private/JGeocodedAddress.hpp>
 #include <NitroModules/JNIConverter+Array.hpp>
 #include <NitroModules/JSIConverter+JArrayClass.hpp>
-#include <Location/private/JLocationAccuracy.hpp>
-#include <Location/private/JCallback_void_LocationObject.hpp>
+#include <NitroLocation/private/JLocationAccuracy.hpp>
+#include <NitroLocation/private/JCallback_void_LocationObject.hpp>
 #include <NitroModules/JNIConverter+Callback.hpp>
-#include <Location/private/JCallback_void_std__string.hpp>
+#include <NitroLocation/private/JCallback_void_std__string.hpp>
 #include <NitroModules/JNIConverter+String.hpp>
 #include <NitroModules/JSIConverter+JString.hpp>
-#include <Location/private/JCallback_void_HeadingObject.hpp>
-#include <Location/private/JHeadingObject.hpp>
+#include <NitroLocation/private/JCallback_void_HeadingObject.hpp>
+#include <NitroLocation/private/JHeadingObject.hpp>
 #include <memory>
 #include <NitroModules/JNIConverter+HybridObject.hpp>
 
-namespace margelo::nitro::app::location {
+namespace margelo::nitro::nitroui::location {
 
   JHybridLocationSpec::~JHybridLocationSpec() = default;
 
@@ -40,6 +41,8 @@ namespace margelo::nitro::app::location {
 
   const std::shared_ptr<const HybridClass>& JHybridLocationSpec::Class::get() {
     static const auto hybridClass = HybridClass::create<Class>([](HybridClass& clazz) {
+      clazz.registerHybridMethod("getForegroundPermission", &JHybridLocationSpec::getForegroundPermission);
+      clazz.registerHybridMethod("requestForegroundPermission", &JHybridLocationSpec::requestForegroundPermission);
       clazz.registerHybridMethod("hasServicesEnabled", &JHybridLocationSpec::hasServicesEnabled);
       clazz.registerHybridMethod("getCurrentPosition", &JHybridLocationSpec::getCurrentPosition);
       clazz.registerHybridMethod("getLastKnownPosition", &JHybridLocationSpec::getLastKnownPosition);
@@ -88,6 +91,16 @@ namespace margelo::nitro::app::location {
 
 
   // Methods
+  jni::local_ref<JTypedPromise<jni::local_ref<JNativePermissionResponse>>> JHybridLocationSpec::getForegroundPermission() {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JTypedPromise<jni::local_ref<JNativePermissionResponse>>>()>("getForegroundPermission");
+    auto __result = __method(_javaPart, CxxPart::getClass());
+    return __result;
+  }
+  jni::local_ref<JTypedPromise<jni::local_ref<JNativePermissionResponse>>> JHybridLocationSpec::requestForegroundPermission() {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JTypedPromise<jni::local_ref<JNativePermissionResponse>>>()>("requestForegroundPermission");
+    auto __result = __method(_javaPart, CxxPart::getClass());
+    return __result;
+  }
   jni::local_ref<JTypedPromise<jni::local_ref<jni::JBoolean>>> JHybridLocationSpec::hasServicesEnabled() {
     static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JTypedPromise<jni::local_ref<jni::JBoolean>>>()>("hasServicesEnabled");
     auto __result = __method(_javaPart, CxxPart::getClass());
@@ -103,13 +116,13 @@ namespace margelo::nitro::app::location {
     auto __result = __method(_javaPart, CxxPart::getClass(), maxAgeMs, requiredAccuracy);
     return __result;
   }
-  jni::local_ref<JListenerSubscription> JHybridLocationSpec::addPositionListener(const jni::local_ref<JLocationAccuracy>& accuracy, jdouble timeIntervalMs, jdouble distanceInterval, const jni::local_ref<JCallback<margelo::nitro::app::location::JCallback_void_LocationObject::JavaPart>>& onPosition, const jni::local_ref<JCallback<margelo::nitro::app::location::JCallback_void_std__string::JavaPart>>& onError) {
-    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JListenerSubscription>(jni::alias_ref<JLocationAccuracy> /* accuracy */, jdouble /* timeIntervalMs */, jdouble /* distanceInterval */, jni::alias_ref<JCallback<margelo::nitro::app::location::JCallback_void_LocationObject::JavaPart>> /* onPosition */, jni::alias_ref<JCallback<margelo::nitro::app::location::JCallback_void_std__string::JavaPart>> /* onError */)>("addPositionListener");
+  jni::local_ref<JListenerSubscription> JHybridLocationSpec::addPositionListener(const jni::local_ref<JLocationAccuracy>& accuracy, jdouble timeIntervalMs, jdouble distanceInterval, const jni::local_ref<JCallback<margelo::nitro::nitroui::location::JCallback_void_LocationObject::JavaPart>>& onPosition, const jni::local_ref<JCallback<margelo::nitro::nitroui::location::JCallback_void_std__string::JavaPart>>& onError) {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JListenerSubscription>(jni::alias_ref<JLocationAccuracy> /* accuracy */, jdouble /* timeIntervalMs */, jdouble /* distanceInterval */, jni::alias_ref<JCallback<margelo::nitro::nitroui::location::JCallback_void_LocationObject::JavaPart>> /* onPosition */, jni::alias_ref<JCallback<margelo::nitro::nitroui::location::JCallback_void_std__string::JavaPart>> /* onError */)>("addPositionListener");
     auto __result = __method(_javaPart, CxxPart::getClass(), accuracy, timeIntervalMs, distanceInterval, onPosition, onError);
     return __result;
   }
-  jni::local_ref<JListenerSubscription> JHybridLocationSpec::addHeadingListener(const jni::local_ref<JCallback<margelo::nitro::app::location::JCallback_void_HeadingObject::JavaPart>>& onHeading, const jni::local_ref<JCallback<margelo::nitro::app::location::JCallback_void_std__string::JavaPart>>& onError) {
-    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JListenerSubscription>(jni::alias_ref<JCallback<margelo::nitro::app::location::JCallback_void_HeadingObject::JavaPart>> /* onHeading */, jni::alias_ref<JCallback<margelo::nitro::app::location::JCallback_void_std__string::JavaPart>> /* onError */)>("addHeadingListener");
+  jni::local_ref<JListenerSubscription> JHybridLocationSpec::addHeadingListener(const jni::local_ref<JCallback<margelo::nitro::nitroui::location::JCallback_void_HeadingObject::JavaPart>>& onHeading, const jni::local_ref<JCallback<margelo::nitro::nitroui::location::JCallback_void_std__string::JavaPart>>& onError) {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JListenerSubscription>(jni::alias_ref<JCallback<margelo::nitro::nitroui::location::JCallback_void_HeadingObject::JavaPart>> /* onHeading */, jni::alias_ref<JCallback<margelo::nitro::nitroui::location::JCallback_void_std__string::JavaPart>> /* onError */)>("addHeadingListener");
     auto __result = __method(_javaPart, CxxPart::getClass(), onHeading, onError);
     return __result;
   }
@@ -119,4 +132,4 @@ namespace margelo::nitro::app::location {
     return __result;
   }
 
-} // namespace margelo::nitro::app::location
+} // namespace margelo::nitro::nitroui::location

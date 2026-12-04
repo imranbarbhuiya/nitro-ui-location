@@ -5,30 +5,30 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Location/private/LocationObject-Swift.hpp>
-#include <Location/private/Location-Swift-Cxx-Umbrella.hpp>
+#include <NitroLocation/private/LocationObject-Swift.hpp>
+#include <NitroLocation/private/NitroLocation-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
 
 namespace margelo::nitro {
 
-  ::Location::LocationObject JSIConverter<::Location::LocationObject>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroLocation::LocationObject JSIConverter<::NitroLocation::LocationObject>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return ::Location::LocationObject::init_cxx(JSIConverter<::Location::LocationCoords>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "coords"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "timestamp"))), JSIConverter<bool>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "mocked"))));
+    return ::NitroLocation::LocationObject::init_cxx(JSIConverter<::NitroLocation::LocationCoords>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "coords"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "timestamp"))), JSIConverter<bool>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "mocked"))));
   }
 
-  jsi::Value JSIConverter<::Location::LocationObject>::toJSI(jsi::Runtime& runtime, const ::Location::LocationObject& value) {
+  jsi::Value JSIConverter<::NitroLocation::LocationObject>::toJSI(jsi::Runtime& runtime, const ::NitroLocation::LocationObject& value) {
     jsi::Object object(runtime);
-    object.setProperty(runtime, PropNameIDCache::get(runtime, "coords"), JSIConverter<::Location::LocationCoords>::toJSI(runtime, value.getCoords_cxx()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "coords"), JSIConverter<::NitroLocation::LocationCoords>::toJSI(runtime, value.getCoords_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "timestamp"), JSIConverter<double>::toJSI(runtime, value.getTimestamp_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "mocked"), JSIConverter<bool>::toJSI(runtime, value.getMocked_cxx()));
     return object;
   }
 
-  bool JSIConverter<::Location::LocationObject>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroLocation::LocationObject>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;
-    return JSIConverter<::Location::LocationCoords>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "coords"))) && JSIConverter<double>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "timestamp"))) && JSIConverter<bool>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "mocked")));
+    return JSIConverter<::NitroLocation::LocationCoords>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "coords"))) && JSIConverter<double>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "timestamp"))) && JSIConverter<bool>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "mocked")));
   }
 
 } // namespace margelo::nitro

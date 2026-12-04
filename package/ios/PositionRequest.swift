@@ -7,7 +7,7 @@ internal import NitroModules
 /// main thread, where the manager calls its delegate.
 final class PositionRequest: NSObject, CLLocationManagerDelegate {
   private let manager = CLLocationManager()
-  private let promise = Promise___Location__LocationObject.pending()
+  private let promise = Promise___NitroLocation__LocationObject.pending()
   private var timeout: DispatchWorkItem?
   private var onFinish: (() -> Void)?
 

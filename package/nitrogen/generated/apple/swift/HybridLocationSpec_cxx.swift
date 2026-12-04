@@ -6,7 +6,7 @@
 ///
 internal import NitroModules
 internal import CxxStdlib
-internal import LocationAppleCxx
+internal import NitroLocationAppleCxx
 internal import NitroModulesAppleCxx
 
 /**
@@ -16,11 +16,11 @@ internal import NitroModulesAppleCxx
 @_expose(Cxx)
 public final class HybridLocationSpec_cxx {
   /**
-   * The Swift <> C++ bridge's namespace (`margelo::nitro::app::location::swift_bridge`)
-   * from `LocationAppleCxx/LocationAppleCxx.h`.
+   * The Swift <> C++ bridge's namespace (`margelo::nitro::nitroui::location::swift_bridge`)
+   * from `NitroLocationAppleCxx/NitroLocationAppleCxx.h`.
    * This contains specialized C++ templates, and C++ helper functions that can be accessed from Swift.
    */
-  public typealias bridge = margelo.nitro.app.location.swift_bridge
+  public typealias bridge = margelo.nitro.nitroui.location.swift_bridge
 
   /**
    * Holds the Swift implementation of `HybridLocationSpec`.
@@ -30,7 +30,7 @@ public final class HybridLocationSpec_cxx {
   /**
    * Holds a weak pointer to the C++ class that wraps the Swift class.
    */
-  private var __cxxPart: bridge.std__weak_ptr_margelo__nitro__app__location__HybridLocationSpec_ = .init()
+  private var __cxxPart: bridge.std__weak_ptr_margelo__nitro__nitroui__location__HybridLocationSpec_ = .init()
 
   /**
    * Create a new `HybridLocationSpec_cxx` that wraps the given `HybridLocationSpec`.
@@ -72,13 +72,13 @@ public final class HybridLocationSpec_cxx {
    * Gets (or creates) the C++ part of this Hybrid Object.
    * This handle keeps the original native object alive.
    */
-  public func getCxxPart() -> bridge.std__shared_ptr_margelo__nitro__app__location__HybridLocationSpec_ {
+  public func getCxxPart() -> bridge.std__shared_ptr_margelo__nitro__nitroui__location__HybridLocationSpec_ {
     let cached = __cxxPart.lock()
     if cached.use_count() > 0 {
       return cached
     }
-    let value = bridge.create_std__shared_ptr_margelo__nitro__app__location__HybridLocationSpec_(self.toUnsafe())
-    __cxxPart = bridge.weakify_std__shared_ptr_margelo__nitro__app__location__HybridLocationSpec_(value)
+    let value = bridge.create_std__shared_ptr_margelo__nitro__nitroui__location__HybridLocationSpec_(self.toUnsafe())
+    __cxxPart = bridge.weakify_std__shared_ptr_margelo__nitro__nitroui__location__HybridLocationSpec_(value)
     return value
   }
 
@@ -88,7 +88,7 @@ public final class HybridLocationSpec_cxx {
   // TODO: Remove this adapter and call the instance method directly once
   // https://github.com/swiftlang/swift/pull/92862 is merged and supported by our Swift toolchain.
   @_spi(NitroCxx)
-  public static func getCxxPart(_ value: borrowing HybridLocationSpec_cxx) -> bridge.std__shared_ptr_margelo__nitro__app__location__HybridLocationSpec_ {
+  public static func getCxxPart(_ value: borrowing HybridLocationSpec_cxx) -> bridge.std__shared_ptr_margelo__nitro__nitroui__location__HybridLocationSpec_ {
     return value.getCxxPart()
   }
 
@@ -130,10 +130,30 @@ public final class HybridLocationSpec_cxx {
 
   // Methods
 
+  public final func getForegroundPermission(__outResult: UnsafeMutableRawPointer) -> bridge.Result_void {
+    do {
+      let value = try __implementation.getForegroundPermission()
+      __outResult.initializeMemory(as: margelo.nitro.nitroui.location.swift_bridge.Promise___NitroLocation__NativePermissionResponse.self, repeating: value.toCpp(), count: 1)
+      return bridge.Result_void.withValue()
+    } catch {
+      return bridge.Result_void.withError(error.toCpp())
+    }
+  }
+
+  public final func requestForegroundPermission(__outResult: UnsafeMutableRawPointer) -> bridge.Result_void {
+    do {
+      let value = try __implementation.requestForegroundPermission()
+      __outResult.initializeMemory(as: margelo.nitro.nitroui.location.swift_bridge.Promise___NitroLocation__NativePermissionResponse.self, repeating: value.toCpp(), count: 1)
+      return bridge.Result_void.withValue()
+    } catch {
+      return bridge.Result_void.withError(error.toCpp())
+    }
+  }
+
   public final func hasServicesEnabled(__outResult: UnsafeMutableRawPointer) -> bridge.Result_void {
     do {
       let value = try __implementation.hasServicesEnabled()
-      __outResult.initializeMemory(as: margelo.nitro.app.location.swift_bridge.Promise_bool.self, repeating: value.toCpp(), count: 1)
+      __outResult.initializeMemory(as: margelo.nitro.nitroui.location.swift_bridge.Promise_bool.self, repeating: value.toCpp(), count: 1)
       return bridge.Result_void.withValue()
     } catch {
       return bridge.Result_void.withError(error.toCpp())
@@ -143,7 +163,7 @@ public final class HybridLocationSpec_cxx {
   public final func getCurrentPosition(accuracy: LocationAccuracy, timeoutMs: Double?, __outResult: UnsafeMutableRawPointer) -> bridge.Result_void {
     do {
       let value = try __implementation.getCurrentPosition(accuracy: accuracy, timeoutMs: timeoutMs)
-      __outResult.initializeMemory(as: margelo.nitro.app.location.swift_bridge.Promise___Location__LocationObject.self, repeating: value.toCpp(), count: 1)
+      __outResult.initializeMemory(as: margelo.nitro.nitroui.location.swift_bridge.Promise___NitroLocation__LocationObject.self, repeating: value.toCpp(), count: 1)
       return bridge.Result_void.withValue()
     } catch {
       return bridge.Result_void.withError(error.toCpp())
@@ -153,7 +173,7 @@ public final class HybridLocationSpec_cxx {
   public final func getLastKnownPosition(maxAgeMs: Double?, requiredAccuracy: Double?, __outResult: UnsafeMutableRawPointer) -> bridge.Result_void {
     do {
       let value = try __implementation.getLastKnownPosition(maxAgeMs: maxAgeMs, requiredAccuracy: requiredAccuracy)
-      __outResult.initializeMemory(as: margelo.nitro.app.location.swift_bridge.Promise___Location__SwiftContainer_swift__Optional___Location__LocationObject_.self, repeating: value.toCpp(), count: 1)
+      __outResult.initializeMemory(as: margelo.nitro.nitroui.location.swift_bridge.Promise___NitroLocation__SwiftContainer_swift__Optional___NitroLocation__LocationObject_.self, repeating: value.toCpp(), count: 1)
       return bridge.Result_void.withValue()
     } catch {
       return bridge.Result_void.withError(error.toCpp())
@@ -162,7 +182,7 @@ public final class HybridLocationSpec_cxx {
 
   public final func addPositionListener(accuracy: LocationAccuracy, timeIntervalMs: Double, distanceInterval: Double, onPosition: UnsafeRawPointer, onError: UnsafeRawPointer, __onResult: UnsafeRawPointer) -> bridge.Result_void {
     do {
-      let value = try __implementation.addPositionListener(accuracy: accuracy, timeIntervalMs: timeIntervalMs, distanceInterval: distanceInterval, onPosition: onPosition.load(as: margelo.nitro.app.location.swift_bridge.Callback_void___Location__LocationObject.self), onError: onError.load(as: margelo.nitro.app.location.swift_bridge.Callback_void_swift__String.self))
+      let value = try __implementation.addPositionListener(accuracy: accuracy, timeIntervalMs: timeIntervalMs, distanceInterval: distanceInterval, onPosition: onPosition.load(as: margelo.nitro.nitroui.location.swift_bridge.Callback_void___NitroLocation__LocationObject.self), onError: onError.load(as: margelo.nitro.nitroui.location.swift_bridge.Callback_void_swift__String.self))
       withUnsafePointer(to: value) { pointer in
         margelo.nitro.SwiftResultConsumer.consume(__onResult, UnsafeRawPointer(pointer))
       }
@@ -174,7 +194,7 @@ public final class HybridLocationSpec_cxx {
 
   public final func addHeadingListener(onHeading: UnsafeRawPointer, onError: UnsafeRawPointer, __onResult: UnsafeRawPointer) -> bridge.Result_void {
     do {
-      let value = try __implementation.addHeadingListener(onHeading: onHeading.load(as: margelo.nitro.app.location.swift_bridge.Callback_void___Location__HeadingObject.self), onError: onError.load(as: margelo.nitro.app.location.swift_bridge.Callback_void_swift__String.self))
+      let value = try __implementation.addHeadingListener(onHeading: onHeading.load(as: margelo.nitro.nitroui.location.swift_bridge.Callback_void___NitroLocation__HeadingObject.self), onError: onError.load(as: margelo.nitro.nitroui.location.swift_bridge.Callback_void_swift__String.self))
       withUnsafePointer(to: value) { pointer in
         margelo.nitro.SwiftResultConsumer.consume(__onResult, UnsafeRawPointer(pointer))
       }
@@ -187,7 +207,7 @@ public final class HybridLocationSpec_cxx {
   public final func reverseGeocode(latitude: Double, longitude: Double, __outResult: UnsafeMutableRawPointer) -> bridge.Result_void {
     do {
       let value = try __implementation.reverseGeocode(latitude: latitude, longitude: longitude)
-      __outResult.initializeMemory(as: margelo.nitro.app.location.swift_bridge.Promise___Location__SwiftContainer_swift__Array___Location__GeocodedAddress_.self, repeating: value.toCpp(), count: 1)
+      __outResult.initializeMemory(as: margelo.nitro.nitroui.location.swift_bridge.Promise___NitroLocation__SwiftContainer_swift__Array___NitroLocation__GeocodedAddress_.self, repeating: value.toCpp(), count: 1)
       return bridge.Result_void.withValue()
     } catch {
       return bridge.Result_void.withError(error.toCpp())

@@ -12,7 +12,7 @@ let hybridClass
 module.exports = {
   get Location() {
     if (hybridClass === undefined) {
-      hybridClass = NitroModules.getHybridClass('app.location.Location')
+      hybridClass = NitroModules.getHybridClass('nitroui.location.Location')
     }
     return hybridClass
   },

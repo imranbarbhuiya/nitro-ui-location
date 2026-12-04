@@ -5,7 +5,7 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Location/private/JHeadingObject.hpp>
+#include <NitroLocation/private/JHeadingObject.hpp>
 #include <NitroModules/JNIConverter+Primitives.hpp>
 #include <NitroModules/JSIConverter+JNIPrimitives.hpp>
 #include <NitroModules/JNIConverter+Optional.hpp>
@@ -15,12 +15,12 @@
 
 namespace margelo::nitro {
 
-  jni::local_ref<margelo::nitro::app::location::JHeadingObject> JSIConverter<jni::local_ref<margelo::nitro::app::location::JHeadingObject>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  jni::local_ref<margelo::nitro::nitroui::location::JHeadingObject> JSIConverter<jni::local_ref<margelo::nitro::nitroui::location::JHeadingObject>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return margelo::nitro::app::location::JHeadingObject::create(JSIConverter<jni::local_ref<JOptional<jni::JDouble>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "trueHeading"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "magHeading"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "accuracy"))));
+    return margelo::nitro::nitroui::location::JHeadingObject::create(JSIConverter<jni::local_ref<JOptional<jni::JDouble>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "trueHeading"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "magHeading"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "accuracy"))));
   }
 
-  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::app::location::JHeadingObject>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::app::location::JHeadingObject> value) {
+  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::nitroui::location::JHeadingObject>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::nitroui::location::JHeadingObject> value) {
     jsi::Object object(runtime);
     object.setProperty(runtime, PropNameIDCache::get(runtime, "trueHeading"), JSIConverter<jni::local_ref<JOptional<jni::JDouble>>>::toJSI(runtime, value->getTrueHeading()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "magHeading"), JSIConverter<jdouble>::toJSI(runtime, value->getMagHeading()));
@@ -28,7 +28,7 @@ namespace margelo::nitro {
     return object;
   }
 
-  bool JSIConverter<jni::local_ref<margelo::nitro::app::location::JHeadingObject>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<jni::local_ref<margelo::nitro::nitroui::location::JHeadingObject>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;

@@ -5,8 +5,8 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Location/private/JLocationObject.hpp>
-#include <Location/private/JLocationCoords.hpp>
+#include <NitroLocation/private/JLocationObject.hpp>
+#include <NitroLocation/private/JLocationCoords.hpp>
 #include <NitroModules/JNIConverter+Primitives.hpp>
 #include <NitroModules/JSIConverter+JNIPrimitives.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
@@ -14,24 +14,24 @@
 
 namespace margelo::nitro {
 
-  jni::local_ref<margelo::nitro::app::location::JLocationObject> JSIConverter<jni::local_ref<margelo::nitro::app::location::JLocationObject>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  jni::local_ref<margelo::nitro::nitroui::location::JLocationObject> JSIConverter<jni::local_ref<margelo::nitro::nitroui::location::JLocationObject>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return margelo::nitro::app::location::JLocationObject::create(JSIConverter<jni::local_ref<margelo::nitro::app::location::JLocationCoords>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "coords"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "timestamp"))), JSIConverter<jboolean>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "mocked"))));
+    return margelo::nitro::nitroui::location::JLocationObject::create(JSIConverter<jni::local_ref<margelo::nitro::nitroui::location::JLocationCoords>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "coords"))), JSIConverter<jdouble>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "timestamp"))), JSIConverter<jboolean>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "mocked"))));
   }
 
-  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::app::location::JLocationObject>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::app::location::JLocationObject> value) {
+  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::nitroui::location::JLocationObject>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::nitroui::location::JLocationObject> value) {
     jsi::Object object(runtime);
-    object.setProperty(runtime, PropNameIDCache::get(runtime, "coords"), JSIConverter<jni::local_ref<margelo::nitro::app::location::JLocationCoords>>::toJSI(runtime, value->getCoords()));
+    object.setProperty(runtime, PropNameIDCache::get(runtime, "coords"), JSIConverter<jni::local_ref<margelo::nitro::nitroui::location::JLocationCoords>>::toJSI(runtime, value->getCoords()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "timestamp"), JSIConverter<jdouble>::toJSI(runtime, value->getTimestamp()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "mocked"), JSIConverter<jboolean>::toJSI(runtime, value->getMocked()));
     return object;
   }
 
-  bool JSIConverter<jni::local_ref<margelo::nitro::app::location::JLocationObject>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<jni::local_ref<margelo::nitro::nitroui::location::JLocationObject>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;
-    return JSIConverter<jni::local_ref<margelo::nitro::app::location::JLocationCoords>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "coords"))) && JSIConverter<jdouble>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "timestamp"))) && JSIConverter<jboolean>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "mocked")));
+    return JSIConverter<jni::local_ref<margelo::nitro::nitroui::location::JLocationCoords>>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "coords"))) && JSIConverter<jdouble>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "timestamp"))) && JSIConverter<jboolean>::canConvert(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "mocked")));
   }
 
 } // namespace margelo::nitro

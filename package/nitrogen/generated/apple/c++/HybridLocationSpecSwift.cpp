@@ -5,12 +5,12 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Location/private/HybridLocationSpecSwift.hpp>
+#include <NitroLocation/private/HybridLocationSpecSwift.hpp>
 #include <NitroModules/SwiftConverter.hpp>
 #include <NitroModules/SwiftResult.hpp>
 #include <optional>
 
-namespace margelo::nitro::app::location {
+namespace margelo::nitro::nitroui::location {
 
   std::string HybridLocationSpecSwift::toString() {
     return SwiftConverter<std::string, swift::String>::fromSwift(_swiftPart.toString());
@@ -19,6 +19,26 @@ namespace margelo::nitro::app::location {
   // Properties
 
   // Methods
+
+  Promise<::NitroLocation::NativePermissionResponse> HybridLocationSpecSwift::getForegroundPermission() {
+    auto __result = withCxxResult<Promise<::NitroLocation::NativePermissionResponse>>([&](void* __outResult) {
+      return _swiftPart.getForegroundPermission(__outResult);
+    });
+    if (__result.hasError()) [[unlikely]] {
+      std::rethrow_exception(__result.error());
+    }
+    return std::move(__result.value());
+  }
+
+  Promise<::NitroLocation::NativePermissionResponse> HybridLocationSpecSwift::requestForegroundPermission() {
+    auto __result = withCxxResult<Promise<::NitroLocation::NativePermissionResponse>>([&](void* __outResult) {
+      return _swiftPart.requestForegroundPermission(__outResult);
+    });
+    if (__result.hasError()) [[unlikely]] {
+      std::rethrow_exception(__result.error());
+    }
+    return std::move(__result.value());
+  }
 
   Promise<bool> HybridLocationSpecSwift::hasServicesEnabled() {
     auto __result = withCxxResult<Promise<bool>>([&](void* __outResult) {
@@ -30,8 +50,8 @@ namespace margelo::nitro::app::location {
     return std::move(__result.value());
   }
 
-  Promise<::Location::LocationObject> HybridLocationSpecSwift::getCurrentPosition(::Location::LocationAccuracy accuracy, const swift::Optional<double>& timeoutMs) {
-    auto __result = withCxxResult<Promise<::Location::LocationObject>>([&](void* __outResult) {
+  Promise<::NitroLocation::LocationObject> HybridLocationSpecSwift::getCurrentPosition(::NitroLocation::LocationAccuracy accuracy, const swift::Optional<double>& timeoutMs) {
+    auto __result = withCxxResult<Promise<::NitroLocation::LocationObject>>([&](void* __outResult) {
       return _swiftPart.getCurrentPosition(accuracy, timeoutMs, __outResult);
     });
     if (__result.hasError()) [[unlikely]] {
@@ -40,8 +60,8 @@ namespace margelo::nitro::app::location {
     return std::move(__result.value());
   }
 
-  Promise<::Location::SwiftContainer_swift__Optional___Location__LocationObject_> HybridLocationSpecSwift::getLastKnownPosition(const swift::Optional<double>& maxAgeMs, const swift::Optional<double>& requiredAccuracy) {
-    auto __result = withCxxResult<Promise<::Location::SwiftContainer_swift__Optional___Location__LocationObject_>>([&](void* __outResult) {
+  Promise<::NitroLocation::SwiftContainer_swift__Optional___NitroLocation__LocationObject_> HybridLocationSpecSwift::getLastKnownPosition(const swift::Optional<double>& maxAgeMs, const swift::Optional<double>& requiredAccuracy) {
+    auto __result = withCxxResult<Promise<::NitroLocation::SwiftContainer_swift__Optional___NitroLocation__LocationObject_>>([&](void* __outResult) {
       return _swiftPart.getLastKnownPosition(maxAgeMs, requiredAccuracy, __outResult);
     });
     if (__result.hasError()) [[unlikely]] {
@@ -50,10 +70,10 @@ namespace margelo::nitro::app::location {
     return std::move(__result.value());
   }
 
-  ::Location::ListenerSubscription HybridLocationSpecSwift::addPositionListener(::Location::LocationAccuracy accuracy, double timeIntervalMs, double distanceInterval, const Callback<void(const ::Location::LocationObject&)>& onPosition, const Callback<void(const swift::String&)>& onError) {
+  ::NitroLocation::ListenerSubscription HybridLocationSpecSwift::addPositionListener(::NitroLocation::LocationAccuracy accuracy, double timeIntervalMs, double distanceInterval, const Callback<void(const ::NitroLocation::LocationObject&)>& onPosition, const Callback<void(const swift::String&)>& onError) {
     auto __result = ([&](const void* onPosition) {
       return ([&](const void* onError) {
-        return receiveSwiftResult<::Location::ListenerSubscription>([&](const void* __onResult) {
+        return receiveSwiftResult<::NitroLocation::ListenerSubscription>([&](const void* __onResult) {
           return _swiftPart.addPositionListener(accuracy, timeIntervalMs, distanceInterval, onPosition, onError, __onResult);
         });
       })(std::addressof(onError));
@@ -64,10 +84,10 @@ namespace margelo::nitro::app::location {
     return std::move(__result.value());
   }
 
-  ::Location::ListenerSubscription HybridLocationSpecSwift::addHeadingListener(const Callback<void(const ::Location::HeadingObject&)>& onHeading, const Callback<void(const swift::String&)>& onError) {
+  ::NitroLocation::ListenerSubscription HybridLocationSpecSwift::addHeadingListener(const Callback<void(const ::NitroLocation::HeadingObject&)>& onHeading, const Callback<void(const swift::String&)>& onError) {
     auto __result = ([&](const void* onHeading) {
       return ([&](const void* onError) {
-        return receiveSwiftResult<::Location::ListenerSubscription>([&](const void* __onResult) {
+        return receiveSwiftResult<::NitroLocation::ListenerSubscription>([&](const void* __onResult) {
           return _swiftPart.addHeadingListener(onHeading, onError, __onResult);
         });
       })(std::addressof(onError));
@@ -78,8 +98,8 @@ namespace margelo::nitro::app::location {
     return std::move(__result.value());
   }
 
-  Promise<::Location::SwiftContainer_swift__Array___Location__GeocodedAddress_> HybridLocationSpecSwift::reverseGeocode(double latitude, double longitude) {
-    auto __result = withCxxResult<Promise<::Location::SwiftContainer_swift__Array___Location__GeocodedAddress_>>([&](void* __outResult) {
+  Promise<::NitroLocation::SwiftContainer_swift__Array___NitroLocation__GeocodedAddress_> HybridLocationSpecSwift::reverseGeocode(double latitude, double longitude) {
+    auto __result = withCxxResult<Promise<::NitroLocation::SwiftContainer_swift__Array___NitroLocation__GeocodedAddress_>>([&](void* __outResult) {
       return _swiftPart.reverseGeocode(latitude, longitude, __outResult);
     });
     if (__result.hasError()) [[unlikely]] {
@@ -90,16 +110,18 @@ namespace margelo::nitro::app::location {
 
   // Constructor
 
-  ::Location::HybridLocationSpec_cxx HybridLocationSpecSwift::constructor() {
-    auto __result = ::Location::HybridLocationSpec_cxx::constructor();
+  ::NitroLocation::HybridLocationSpec_cxx HybridLocationSpecSwift::constructor() {
+    auto __result = ::NitroLocation::HybridLocationSpec_cxx::constructor();
     if (__result.hasError()) [[unlikely]] {
       std::rethrow_exception(__result.error());
     }
-    return ::Location::HybridLocationSpec_cxx::fromUnsafe(__result.value());
+    return ::NitroLocation::HybridLocationSpec_cxx::fromUnsafe(__result.value());
   }
 
   const std::shared_ptr<const HybridClass>& HybridLocationSpecSwift::Class::get() {
     static const auto hybridClass = HybridClass::create<Class>([](HybridClass& clazz) {
+      clazz.registerHybridMethod("getForegroundPermission", &HybridLocationSpecSwift::getForegroundPermission);
+      clazz.registerHybridMethod("requestForegroundPermission", &HybridLocationSpecSwift::requestForegroundPermission);
       clazz.registerHybridMethod("hasServicesEnabled", &HybridLocationSpecSwift::hasServicesEnabled);
       clazz.registerHybridMethod("getCurrentPosition", &HybridLocationSpecSwift::getCurrentPosition);
       clazz.registerHybridMethod("getLastKnownPosition", &HybridLocationSpecSwift::getLastKnownPosition);
@@ -111,4 +133,4 @@ namespace margelo::nitro::app::location {
     return hybridClass;
   }
 
-} // namespace margelo::nitro::app::location
+} // namespace margelo::nitro::nitroui::location

@@ -5,21 +5,21 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Location/private/ListenerSubscription-Swift.hpp>
-#include <Location/private/Location-Swift-Cxx-Umbrella.hpp>
+#include <NitroLocation/private/ListenerSubscription-Swift.hpp>
+#include <NitroLocation/private/NitroLocation-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
 #include <NitroModules/SwiftResult.hpp>
 #include <memory>
 
 namespace margelo::nitro {
 
-  ::Location::ListenerSubscription JSIConverter<::Location::ListenerSubscription>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroLocation::ListenerSubscription JSIConverter<::NitroLocation::ListenerSubscription>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
     auto __remove = JSIConverter<Callback<void()>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "remove")));
-    return ::Location::ListenerSubscription::init_cxx(std::addressof(__remove));
+    return ::NitroLocation::ListenerSubscription::init_cxx(std::addressof(__remove));
   }
 
-  jsi::Value JSIConverter<::Location::ListenerSubscription>::toJSI(jsi::Runtime& runtime, const ::Location::ListenerSubscription& value) {
+  jsi::Value JSIConverter<::NitroLocation::ListenerSubscription>::toJSI(jsi::Runtime& runtime, const ::NitroLocation::ListenerSubscription& value) {
     jsi::Object object(runtime);
     object.setProperty(runtime, PropNameIDCache::get(runtime, "remove"), JSIConverter<Callback<void()>>::toJSI(runtime, makeCxxValue<Callback<void()>>([&](void* __outResult) {
       value.getRemove_cxx(__outResult);
@@ -27,7 +27,7 @@ namespace margelo::nitro {
     return object;
   }
 
-  bool JSIConverter<::Location::ListenerSubscription>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroLocation::ListenerSubscription>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;

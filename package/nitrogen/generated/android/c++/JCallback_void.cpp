@@ -5,11 +5,11 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Location/private/JCallback_void.hpp>
+#include <NitroLocation/private/JCallback_void.hpp>
 #include <NitroModules/JNIConverter+Promise.hpp>
 #include <NitroModules/JSIConverter+JTypedPromise.hpp>
 
-namespace margelo::nitro::app::location {
+namespace margelo::nitro::nitroui::location {
 
   jni::local_ref<JCallback_void::JFunction_cxx> JCallback_void::JFunction_cxx::create(jni::alias_ref<JCallback<JavaPart>> callback) {
     return newInstance(callback);
@@ -51,4 +51,4 @@ namespace margelo::nitro::app::location {
 
   JCallback_void::JCallback_void(CallbackType callback) : HybridBase(std::move(callback)) {}
 
-} // namespace margelo::nitro::app::location
+} // namespace margelo::nitro::nitroui::location

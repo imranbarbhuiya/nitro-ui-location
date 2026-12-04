@@ -28,7 +28,7 @@ enum LocationFailure: String {
     let code = (error as NSError).domain == kCLErrorDomain ? CLError.Code(rawValue: (error as NSError).code) : nil
     switch code {
     case .denied:
-      return permissionDenied.message("Location access is denied. Ask for location-foreground, or turn it on in Settings.")
+      return permissionDenied.message("Location access is denied. Ask for it with requestForegroundPermissionsAsync, or turn it on in Settings.")
     case .locationUnknown:
       return unavailable.message("The device couldn't work out where it is.")
     case .network:

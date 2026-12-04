@@ -5,8 +5,8 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Location/private/LocationAccuracy-Swift.hpp>
-#include <Location/private/Location-Swift-Cxx-Umbrella.hpp>
+#include <NitroLocation/private/LocationAccuracy-Swift.hpp>
+#include <NitroLocation/private/NitroLocation-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/NitroDefines.hpp>
 #include <NitroModules/NitroHash.hpp>
 #include <NitroModules/NumberUtils.hpp>
@@ -14,21 +14,21 @@
 
 namespace margelo::nitro {
 
-  ::Location::LocationAccuracy JSIConverter<::Location::LocationAccuracy>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroLocation::LocationAccuracy JSIConverter<::NitroLocation::LocationAccuracy>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     const auto string = value.asString(runtime).utf8(runtime);
     switch (hashString(string)) {
-      case hashString("lowest"): return ::Location::LocationAccuracy::fromRawValue(0);
-      case hashString("low"): return ::Location::LocationAccuracy::fromRawValue(1);
-      case hashString("balanced"): return ::Location::LocationAccuracy::fromRawValue(2);
-      case hashString("high"): return ::Location::LocationAccuracy::fromRawValue(3);
-      case hashString("highest"): return ::Location::LocationAccuracy::fromRawValue(4);
-      case hashString("best-for-navigation"): return ::Location::LocationAccuracy::fromRawValue(5);
+      case hashString("lowest"): return ::NitroLocation::LocationAccuracy::fromRawValue(0);
+      case hashString("low"): return ::NitroLocation::LocationAccuracy::fromRawValue(1);
+      case hashString("balanced"): return ::NitroLocation::LocationAccuracy::fromRawValue(2);
+      case hashString("high"): return ::NitroLocation::LocationAccuracy::fromRawValue(3);
+      case hashString("highest"): return ::NitroLocation::LocationAccuracy::fromRawValue(4);
+      case hashString("best-for-navigation"): return ::NitroLocation::LocationAccuracy::fromRawValue(5);
       default: [[unlikely]]
         throw std::invalid_argument("Cannot convert \"" + string + "\" to enum LocationAccuracy - invalid value!");
     }
   }
 
-  jsi::Value JSIConverter<::Location::LocationAccuracy>::toJSI(jsi::Runtime& runtime, const ::Location::LocationAccuracy& value) {
+  jsi::Value JSIConverter<::NitroLocation::LocationAccuracy>::toJSI(jsi::Runtime& runtime, const ::NitroLocation::LocationAccuracy& value) {
     switch (value.getRawValue()) {
       case 0: return createJSIString<"lowest">(runtime);
       case 1: return createJSIString<"low">(runtime);
@@ -41,7 +41,7 @@ namespace margelo::nitro {
     }
   }
 
-  bool JSIConverter<::Location::LocationAccuracy>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroLocation::LocationAccuracy>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isString()) return false;
     const auto string = value.getString(runtime).utf8(runtime);
     switch (hashString(string)) {

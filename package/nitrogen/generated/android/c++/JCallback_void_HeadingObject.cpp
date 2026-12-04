@@ -5,20 +5,20 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Location/private/JCallback_void_HeadingObject.hpp>
+#include <NitroLocation/private/JCallback_void_HeadingObject.hpp>
 #include <NitroModules/JNIConverter+Promise.hpp>
 #include <NitroModules/JSIConverter+JTypedPromise.hpp>
-#include <Location/private/JHeadingObject.hpp>
+#include <NitroLocation/private/JHeadingObject.hpp>
 
-namespace margelo::nitro::app::location {
+namespace margelo::nitro::nitroui::location {
 
   jni::local_ref<JCallback_void_HeadingObject::JFunction_cxx> JCallback_void_HeadingObject::JFunction_cxx::create(jni::alias_ref<JCallback<JavaPart>> callback) {
     return newInstance(callback);
   }
 
-  JNIRetainedValue<void>::Type JCallback_void_HeadingObject::JFunction_cxx::invoke(JNIRetainedValue<jni::local_ref<margelo::nitro::app::location::JHeadingObject>>::Type heading) const {
+  JNIRetainedValue<void>::Type JCallback_void_HeadingObject::JFunction_cxx::invoke(JNIRetainedValue<jni::local_ref<margelo::nitro::nitroui::location::JHeadingObject>>::Type heading) const {
     static const auto __method = javaClassStatic()->getMethod<void(jni::alias_ref<JHeadingObject>)>("call");
-    __method(self(), JNIRetainedValue<jni::local_ref<margelo::nitro::app::location::JHeadingObject>>::borrow(heading));
+    __method(self(), JNIRetainedValue<jni::local_ref<margelo::nitro::nitroui::location::JHeadingObject>>::borrow(heading));
   }
 
   jni::local_ref<JCallback_void_HeadingObject::JavaPart> JCallback_void_HeadingObject::create(CallbackType callback) {
@@ -52,4 +52,4 @@ namespace margelo::nitro::app::location {
 
   JCallback_void_HeadingObject::JCallback_void_HeadingObject(CallbackType callback) : HybridBase(std::move(callback)) {}
 
-} // namespace margelo::nitro::app::location
+} // namespace margelo::nitro::nitroui::location

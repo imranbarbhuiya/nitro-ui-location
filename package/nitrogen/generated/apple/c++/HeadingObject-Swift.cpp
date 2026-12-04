@@ -5,18 +5,18 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <Location/private/HeadingObject-Swift.hpp>
-#include <Location/private/Location-Swift-Cxx-Umbrella.hpp>
+#include <NitroLocation/private/HeadingObject-Swift.hpp>
+#include <NitroLocation/private/NitroLocation-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
 
 namespace margelo::nitro {
 
-  ::Location::HeadingObject JSIConverter<::Location::HeadingObject>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroLocation::HeadingObject JSIConverter<::NitroLocation::HeadingObject>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return ::Location::HeadingObject::init_cxx(JSIConverter<swift::Optional<double>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "trueHeading"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "magHeading"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "accuracy"))));
+    return ::NitroLocation::HeadingObject::init_cxx(JSIConverter<swift::Optional<double>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "trueHeading"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "magHeading"))), JSIConverter<double>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "accuracy"))));
   }
 
-  jsi::Value JSIConverter<::Location::HeadingObject>::toJSI(jsi::Runtime& runtime, const ::Location::HeadingObject& value) {
+  jsi::Value JSIConverter<::NitroLocation::HeadingObject>::toJSI(jsi::Runtime& runtime, const ::NitroLocation::HeadingObject& value) {
     jsi::Object object(runtime);
     object.setProperty(runtime, PropNameIDCache::get(runtime, "trueHeading"), JSIConverter<swift::Optional<double>>::toJSI(runtime, value.getTrueHeading_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "magHeading"), JSIConverter<double>::toJSI(runtime, value.getMagHeading_cxx()));
@@ -24,7 +24,7 @@ namespace margelo::nitro {
     return object;
   }
 
-  bool JSIConverter<::Location::HeadingObject>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroLocation::HeadingObject>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;

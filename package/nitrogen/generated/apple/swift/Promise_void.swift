@@ -8,13 +8,13 @@
 public import NitroModules
 internal import CxxStdlib
 public import Dispatch
-internal import LocationAppleCxx
+internal import NitroLocationAppleCxx
 
-public typealias Promise_void = margelo.nitro.app.location.swift_bridge.Promise_void
+public typealias Promise_void = margelo.nitro.nitroui.location.swift_bridge.Promise_void
 
 extension Promise_void {
   public typealias T = Void
-  private typealias bridge = margelo.nitro.app.location.swift_bridge
+  private typealias bridge = margelo.nitro.nitroui.location.swift_bridge
 
   public func __nitroResolve(result: ()) {
     resolve()

@@ -16,6 +16,8 @@ public protocol HybridLocationSpec_protocol: HybridLocationSpec_base, HybridObje
 
 
   // Methods
+  func getForegroundPermission() throws -> any Promise<NativePermissionResponse>
+  func requestForegroundPermission() throws -> any Promise<NativePermissionResponse>
   func hasServicesEnabled() throws -> any Promise<Bool>
   func getCurrentPosition(accuracy: LocationAccuracy, timeoutMs: Double?) throws -> any Promise<LocationObject>
   func getLastKnownPosition(maxAgeMs: Double?, requiredAccuracy: Double?) throws -> any Promise<LocationObject?>

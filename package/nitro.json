@@ -1,18 +1,19 @@
 {
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
   "environment": "bare",
   "cxxNamespace": [
-    "app",
+    "nitroui",
     "location"
   ],
   "apple": {
-    "moduleName": "Location"
+    "moduleName": "NitroLocation"
   },
   "android": {
     "namespace": [
-      "app",
+      "nitroui",
       "location"
     ],
-    "cxxLibName": "Location"
+    "cxxLibName": "NitroLocation"
   },
   "ignorePaths": [
     "**/node_modules",

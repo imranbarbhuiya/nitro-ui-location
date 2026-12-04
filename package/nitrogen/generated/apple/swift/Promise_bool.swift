@@ -8,13 +8,13 @@
 public import NitroModules
 internal import CxxStdlib
 public import Dispatch
-internal import LocationAppleCxx
+internal import NitroLocationAppleCxx
 
-public typealias Promise_bool = margelo.nitro.app.location.swift_bridge.Promise_bool
+public typealias Promise_bool = margelo.nitro.nitroui.location.swift_bridge.Promise_bool
 
 extension Promise_bool {
   public typealias T = Bool
-  private typealias bridge = margelo.nitro.app.location.swift_bridge
+  private typealias bridge = margelo.nitro.nitroui.location.swift_bridge
 
   public func __nitroResolve(result: Bool) {
     resolve(consuming: result)
