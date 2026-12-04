@@ -28,6 +28,10 @@ enum LocationFailure: String {
     let code = (error as NSError).domain == kCLErrorDomain ? CLError.Code(rawValue: (error as NSError).code) : nil
     switch code {
     case .denied:
+      // Core Location also fails with `denied` when location services are off for the device.
+      if !CLLocationManager.locationServicesEnabled() {
+        return servicesDisabled.message("Location services are off. Turn them on in Settings › Privacy & Security.")
+      }
       return permissionDenied.message("Location access is denied. Ask for it with requestForegroundPermissionsAsync, or turn it on in Settings.")
     case .locationUnknown:
       return unavailable.message("The device couldn't work out where it is.")

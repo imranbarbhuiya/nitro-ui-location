@@ -90,7 +90,12 @@ final class LocationWatcher: NSObject, CLLocationManagerDelegate {
     case .denied, .restricted:
       let onError = onError
       stop()
-      onError?(LocationFailure.permissionDenied.message("Location access was turned off."))
+      // iOS reports "denied" when location services are off for the whole device too.
+      if !CLLocationManager.locationServicesEnabled() {
+        onError?(LocationFailure.servicesDisabled.message("Location services were turned off."))
+      } else {
+        onError?(LocationFailure.permissionDenied.message("Location access was turned off."))
+      }
     default:
       break
     }
