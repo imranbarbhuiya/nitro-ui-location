@@ -221,7 +221,7 @@ Every rejection and throw is a `LocationError` with a `code`:
 - **Compass:** Android computes the heading from the accelerometer and magnetometer. `trueHeading` needs a location for the magnetic declination: on Android it comes from the last known fix when the watch starts, on iOS once Core Location has one. The iOS simulator has no compass.
 - **Geocoding:** `timezone` is iOS only. Before Android 13 the geocoder blocks a background thread while it asks the network.
 - **`canAskAgain` on Android** is tracked by this package (a denial after a rationale, or a second denial, means "don't ask again"), because Android doesn't report it directly.
-- **0.1.0 is build-verified only.** Both platforms compile; the permission functions are new in this package and haven't been run on a device or simulator yet.
+- **0.1.0 is tested on the iOS simulator only.** Every function was run on an iOS 26.5 simulator (the compass only as far as its `UNAVAILABLE` error, since the simulator has none). Android compiles but hasn't been run on a device or emulator yet.
 
 ## Expo equivalent
 
