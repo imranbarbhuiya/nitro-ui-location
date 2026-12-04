@@ -1,0 +1,15 @@
+node_modules/
+.nitro/
+build/
+.build/
+.swiftpm/
+Pods/
+DerivedData/
+.gradle/
+*.xcuserstate
+xcuserdata/
+.DS_Store
+*.tgz
+android/app/build/
+local.properties
+example/ios/NitroUI.xcodeproj/project.xcworkspace/
