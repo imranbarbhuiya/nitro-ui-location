@@ -1,6 +1,6 @@
 # nitro-ui-location
 
-Device location for NitroUI apps on iOS and Android: current and last known position, position and compass watching, reverse geocoding and the location permission.
+Device location for NitroUI apps on iOS, Android and macOS: current and last known position, position and compass watching, reverse geocoding and the location permission.
 
 Modelled on [`expo-location`](https://docs.expo.dev/versions/latest/sdk/location/)'s foreground API, with a plain Promise and callback API.
 
@@ -9,6 +9,7 @@ Modelled on [`expo-location`](https://docs.expo.dev/versions/latest/sdk/location
 | Platform | Minimum | Built on |
 | --- | --- | --- |
 | iOS | 16.0 | Core Location (`CLLocationManager`, `CLGeocoder`) |
+| macOS | 13.0 | Core Location. No compass. |
 | Android | 8.0 (API 26) | The framework `LocationManager` via AndroidX `LocationManagerCompat`, `Geocoder`, the accelerometer and magnetometer. No Google Play Services. |
 
 Requires NitroUI 0.3 (`nitro-ui-renderer` >= 0.3.0) and `nitro-core` 1.0 alpha.
@@ -44,6 +45,10 @@ Required. iOS terminates an app that asks for location without this key; `reques
 ```
 
 No entitlement or background mode is needed: this package only reads location while the app is in use.
+
+### macOS: `macos/<App>/Info.plist`
+
+The same `NSLocationWhenInUseUsageDescription` key. A sandboxed app, or one signed with the hardened runtime, also needs the `com.apple.security.personal-information.location` entitlement.
 
 ### Android: `android/app/src/main/AndroidManifest.xml`
 
@@ -218,7 +223,7 @@ Every rejection and throw is a `LocationError` with a `code`:
 - **Android uses no Google Play Services.** From Android 12 it uses the framework's fused provider; before that it picks GPS for `high` and above and the network provider for less. Accuracy levels map onto three request qualities on Android (`lowest`; `low`/`balanced`; `high` and above).
 - **`timeInterval` on iOS:** Core Location has no time interval, so fixes closer together than it are dropped in the module.
 - **Timeouts:** without `timeoutMs`, Android's `getCurrentPositionAsync` gives up after about 30 s; iOS waits for Core Location's own answer.
-- **Compass:** Android computes the heading from the accelerometer and magnetometer. `trueHeading` needs a location for the magnetic declination: on Android it comes from the last known fix when the watch starts, on iOS once Core Location has one. The iOS simulator has no compass.
+- **Compass:** Android computes the heading from the accelerometer and magnetometer. `trueHeading` needs a location for the magnetic declination: on Android it comes from the last known fix when the watch starts, on iOS once Core Location has one. The iOS simulator and Macs have no compass, so `watchHeading` and `getHeadingAsync` fail with `UNAVAILABLE` there.
 - **Geocoding:** `timezone` is iOS only. Before Android 13 the geocoder blocks a background thread while it asks the network.
 - **`canAskAgain` on Android** is tracked by this package (a denial after a rationale, or a second denial, means "don't ask again"), because Android doesn't report it directly.
 - **0.1.0 is tested on the iOS simulator only.** Every function was run on an iOS 26.5 simulator (the compass only as far as its `UNAVAILABLE` error, since the simulator has none). Android compiles but hasn't been run on a device or emulator yet.

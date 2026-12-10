@@ -40,7 +40,8 @@ final class LocationWatcher: NSObject, CLLocationManagerDelegate {
     self.onError = onError
     self.onEnd = onEnd
     super.init()
-    // macOS has no compass API; `addHeadingListener` throws there before getting here.
+    // Macs have no compass: `headingAvailable()` is false, so `addHeadingListener` throws
+    // before getting here, and `stopUpdatingHeading` doesn't exist on macOS.
     #if os(iOS)
       manager.headingFilter = 1
       manager.delegate = self
