@@ -40,15 +40,18 @@ final class LocationWatcher: NSObject, CLLocationManagerDelegate {
     self.onError = onError
     self.onEnd = onEnd
     super.init()
-    manager.headingFilter = 1
-    manager.delegate = self
-    manager.startUpdatingHeading()
-    // `trueHeading` is only valid while the same manager also updates location.
-    let status = manager.authorizationStatus
-    if status == .authorizedWhenInUse || status == .authorizedAlways {
-      manager.desiredAccuracy = kCLLocationAccuracyKilometer
-      manager.startUpdatingLocation()
-    }
+    // macOS has no compass API; `addHeadingListener` throws there before getting here.
+    #if os(iOS)
+      manager.headingFilter = 1
+      manager.delegate = self
+      manager.startUpdatingHeading()
+      // `trueHeading` is only valid while the same manager also updates location.
+      let status = manager.authorizationStatus
+      if status == .authorizedWhenInUse || status == .authorizedAlways {
+        manager.desiredAccuracy = kCLLocationAccuracyKilometer
+        manager.startUpdatingLocation()
+      }
+    #endif
   }
 
   func stop() {
@@ -57,7 +60,9 @@ final class LocationWatcher: NSObject, CLLocationManagerDelegate {
     onHeading = nil
     onError = nil
     manager.stopUpdatingLocation()
-    manager.stopUpdatingHeading()
+    #if os(iOS)
+      manager.stopUpdatingHeading()
+    #endif
     manager.delegate = nil
     onEnd()
   }
